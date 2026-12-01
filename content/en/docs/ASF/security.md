@@ -57,6 +57,26 @@ the security policy for that implementation. For example:
 | [arrow-rs] (the Rust `parquet` crate) | [SECURITY.md](https://github.com/apache/arrow-rs/blob/main/SECURITY.md) |
 | [Hardwood] | [SECURITY.md](https://github.com/hardwood-hq/hardwood/blob/main/SECURITY.md) |
 
+## Threat Model
+
+Parquet files may come from untrusted sources. Libraries and applications which
+read them MUST include in their threat model:
+
+- An adversary supplying a malicious Parquet file for schema parsing.
+- An adversary supplying a malicious Parquet file for code generation. This
+  includes annotations and comments, which have been a source of CVEs in the
+  past.
+- An adversary supplying a malicious Parquet file for query execution.
+
+Content in Parquet files may be compressed. The compression codecs are usually
+third party libraries and can be a source of vulnerabilities ranging from minor
+(decompression bombs) to major (remote code execution). While it is impossible
+for a Parquet implementation to compensate for a codec running within the same
+process address space, it is potentially prudent to make it easy to disable
+support for a specific codec at runtime through a configuration option. This
+allows for a rapid response to any high-scoring CVE in a codec, in the case that
+there is actually a risk of parsing a malicious file.
+
 [parquet-format]: https://github.com/apache/parquet-format
 [parquet-java]: https://github.com/apache/parquet-java
 [Apache Arrow]: https://arrow.apache.org/
