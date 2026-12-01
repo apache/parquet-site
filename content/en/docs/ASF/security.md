@@ -40,8 +40,8 @@ The ASF vulnerability handling process is described at
 Parquet files are frequently exchanged between systems and organizations.
 Implementations should treat the contents of a Parquet file as untrusted input
 and validate it before use. The behavior of reading a file that does not match
-the specification is undefined. Reading such files can result in errors or
-unexpected data, but should not result in memory corruption, code execution, or
+the specification is undefined. Reading such files may result in errors or
+unexpected data, but must not result in memory corruption, code execution, or
 disclosure of information from outside the file. Note that resource exhaustion,
 while good to prevent or protect against, is not considered a security issue.
 
