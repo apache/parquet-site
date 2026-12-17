@@ -174,7 +174,18 @@ a fix is available.&lt;/p&gt;</description></item><item><title>#CONF 2014</title
 &lt;h3 id="release-process"&gt;Release process&lt;a class="td-heading-permalink" href="#release-process" aria-label="Link to Release process"&gt;
  &lt;i class="fas fa-link td-heading-permalink__icon" aria-hidden="true"&gt;&lt;/i&gt;
  &lt;/a&gt;&lt;/h3&gt;
-&lt;p&gt;Parquet uses the maven-release-plugin to tag a release and push binary artifacts to staging in Nexus. Once maven completes the release, the official source tarball is built from the tag.&lt;/p&gt;</description></item><item><title>Strata 2013</title><link>/docs/learning-resources/presentations/strata-2013/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/docs/learning-resources/presentations/strata-2013/</guid><description>&lt;p&gt;&lt;a href="https://www.slideshare.net/julienledem/parquet-stratany-hadoopworld2013"&gt;Slides&lt;/a&gt;&lt;/p&gt;</description></item><item><title>Configurations</title><link>/docs/file-format/configurations/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/docs/file-format/configurations/</guid><description>&lt;h3 id="row-group-size"&gt;Row Group Size&lt;a class="td-heading-permalink" href="#row-group-size" aria-label="Link to Row Group Size"&gt;
+&lt;p&gt;Parquet uses the maven-release-plugin to tag a release and push binary artifacts to staging in Nexus. Once maven completes the release, the official source tarball is built from the tag.&lt;/p&gt;</description></item><item><title>Strata 2013</title><link>/docs/learning-resources/presentations/strata-2013/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/docs/learning-resources/presentations/strata-2013/</guid><description>&lt;p&gt;&lt;a href="https://www.slideshare.net/julienledem/parquet-stratany-hadoopworld2013"&gt;Slides&lt;/a&gt;&lt;/p&gt;</description></item><item><title>Changing the Format</title><link>/docs/contribution-guidelines/format-changes/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/docs/contribution-guidelines/format-changes/</guid><description>&lt;h2 id="scope"&gt;Scope&lt;a class="td-heading-permalink" href="#scope" aria-label="Link to Scope"&gt;
+ &lt;i class="fas fa-link td-heading-permalink__icon" aria-hidden="true"&gt;&lt;/i&gt;
+ &lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;When making a change to the Parquet Format, we have to manage problems that
+arise from the reader and the writer implementing a different version of the
+spec.&lt;/p&gt;
+&lt;p&gt;This document defines categories of changes to the Parquet Format, and proposes
+a set of criteria to evaluate future potential changes.&lt;/p&gt;
+&lt;p&gt;Changes which are forward compatible do not adversely impact the user and are easier to standardize.
+Partially compatible changes are encouraged with a preference for consumers to error out when
+un-parsable data is observed. Changes which would produce an incorrect read
+require a PAR magic number version change and should be done sparingly.&lt;/p&gt;</description></item><item><title>Configurations</title><link>/docs/file-format/configurations/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>/docs/file-format/configurations/</guid><description>&lt;h3 id="row-group-size"&gt;Row Group Size&lt;a class="td-heading-permalink" href="#row-group-size" aria-label="Link to Row Group Size"&gt;
  &lt;i class="fas fa-link td-heading-permalink__icon" aria-hidden="true"&gt;&lt;/i&gt;
  &lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;Larger row groups allow for larger column chunks which makes it
