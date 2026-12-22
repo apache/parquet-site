@@ -129,7 +129,11 @@ support:
   format-page-crc32:
     status: read
   format-modular-encryption:
-    status: none
+    status: full
+    note: >-
+      Native [Python read and write APIs](https://docs.pola.rs/api/python/stable/reference/io.html#parquet-encryption)
+      added in [Polars 2.1.0](https://github.com/pola-rs/polars/releases/tag/py-2.1.0) are unstable.
+      Polars 2.2.0 supports AES_GCM_V1. AES_GCM_CTR_V1 is unsupported in that release.
   format-size-statistics:
     status: read
   format-data-page-v2:
