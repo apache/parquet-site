@@ -66,3 +66,4 @@ Here is a non-exhaustive list of open source Parquet implementations:
 * [DuckDB](https://github.com/duckdb/duckdb)
 * [fastparquet, a Python implementation of the Apache Parquet format](https://github.com/dask/fastparquet)
 * [Hardwood](https://github.com/hardwood-hq/hardwood) ([documentation](https://hardwood.dev/))
+* [zpq](https://github.com/chicagobuss/zpq) ([documentation](https://zpq.chicagobuss.dev/))

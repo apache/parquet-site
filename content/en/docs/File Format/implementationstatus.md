@@ -47,6 +47,7 @@ The value in each box means:
 * [polars](https://github.com/pola-rs/polars) (Rust)
 * [DataHaskell](https://github.com/DataHaskell/dataframe) (Haskell)
 * [Hardwood](https://github.com/hardwood-hq/hardwood) (Java)
+* [zpq](https://github.com/chicagobuss/zpq) (Zig)
 
 <!-- Data driven table, see /layouts/shortcodes -->
 {{< implementation-status >}}

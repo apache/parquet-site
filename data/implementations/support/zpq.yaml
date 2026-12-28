@@ -1,0 +1,169 @@
+# Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#   http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing,
+# software distributed under the License is distributed on an
+# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+# KIND, either express or implied.  See the License for the
+# specific language governing permissions and limitations
+# under the License.
+
+engine_id: zpq
+last_updated: "2026-12-27"
+support:
+  physical-boolean:
+    status: full
+  physical-int32:
+    status: full
+  physical-int64:
+    status: full
+  physical-int96:
+    status: read
+    note: Re-encoding writes INT96 as INT64 TIMESTAMP(NANOS, isAdjustedToUTC=false); plain byte-copy preserves INT96.
+  physical-float:
+    status: full
+  physical-double:
+    status: full
+  physical-byte-array:
+    status: full
+  physical-fixed-len-byte-array:
+    status: full
+  logical-string:
+    status: full
+  logical-enum:
+    status: read
+    note: Read as STRING; ENUM annotation is preserved when copying or re-encoding an existing ENUM column.
+  logical-uuid:
+    status: full
+  logical-int-types:
+    status: full
+  logical-decimal-int32:
+    status: full
+  logical-decimal-int64:
+    status: full
+  logical-decimal-byte-array:
+    status: read
+    note: Re-encoding writes DECIMAL as INT32 (<=9 digits), INT64 (10-18), or FIXED_LEN_BYTE_ARRAY(16) (19-38).
+  logical-decimal-fixed-len-byte-array:
+    status: full
+    note: Supports up to 38 decimal digits (16 bytes).
+  logical-float16:
+    status: full
+  logical-date:
+    status: full
+  logical-time-int32:
+    status: full
+  logical-time-int64:
+    status: full
+  logical-timestamp-int64:
+    status: full
+  logical-interval:
+    status: full
+  logical-json:
+    status: full
+  logical-bson:
+    status: full
+  logical-variant:
+    status: none
+  logical-geometry:
+    status: none
+  logical-geography:
+    status: none
+  logical-file:
+    status: none
+  logical-list:
+    status: none
+    note: Whole-group byte-copy can preserve repeated columns untouched, but zpq does not decode or re-encode LIST yet.
+  logical-map:
+    status: none
+    note: Whole-group byte-copy can preserve repeated columns untouched, but zpq does not decode or re-encode MAP yet.
+  logical-unknown:
+    status: full
+  encoding-plain:
+    status: full
+  encoding-plain-dictionary:
+    status: full
+    note: Written under --parquet-version v1; always read.
+  encoding-rle-dictionary:
+    status: full
+  encoding-rle:
+    status: full
+    note: Written for repetition and definition levels; RLE-encoded BOOLEAN values are read.
+  encoding-bit-packed:
+    status: none
+  encoding-delta-binary-packed:
+    status: full
+  encoding-delta-length-byte-array:
+    status: full
+  encoding-delta-byte-array:
+    status: full
+  encoding-byte-stream-split:
+    status: read
+  encoding-alp:
+    status: none
+  encoding-byte-stream-split-extended:
+    status: read
+  compression-uncompressed:
+    status: full
+  compression-brotli:
+    status: none
+  compression-gzip:
+    status: full
+  compression-lz4-deprecated:
+    status: read
+    note: Reads Hadoop-framed, bare-block, and standard-framed legacy LZ4; writes LZ4_RAW.
+  compression-lz4-raw:
+    status: full
+  compression-lzo:
+    status: none
+  compression-snappy:
+    status: full
+  compression-zstd:
+    status: full
+  format-bloom-filters:
+    status: full
+  format-bloom-filter-length:
+    status: full
+  format-stats-min-max:
+    status: full
+  format-page-index:
+    status: full
+  format-page-crc32:
+    status: none
+  format-modular-encryption:
+    status: none
+  format-size-statistics:
+    status: none
+  format-data-page-v2:
+    status: read
+    note: DataPageV2 pages are read; the writer emits V1 page headers with V2 encodings by default.
+  api-parquet-summary-file:
+    status: none
+  api-sorting-columns:
+    status: none
+  api-rowgroup-pruning-stats:
+    status: full
+  api-rowgroup-pruning-bloom:
+    status: full
+  api-rowgroup-pruning-dictionary:
+    status: full
+  api-column-projection:
+    status: full
+  api-page-pruning-stats:
+    status: full
+  api-payload-page-pruning-row-mask:
+    status: full
+    note: Row survival mask from page index and predicate evaluation; no caller-supplied mask.
+  api-sparse-payload-page-io:
+    status: full
+  api-late-materialization:
+    status: full
+  api-separate-io-decoding:
+    status: none
