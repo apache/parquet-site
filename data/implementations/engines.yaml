@@ -274,3 +274,19 @@
       "1.1.0.CR1":
         release_date: "2026-11-24"
         release_notes_url: "https://github.com/hardwood-hq/hardwood/releases/tag/v1.1.0.CR1"
+
+- id: zpq
+  name: zpq
+  display_name: zpq
+  language: Zig
+  repo_url: https://github.com/chicagobuss/zpq
+  docs_url: https://zpq.chicagobuss.dev/
+  versions:
+    default: "0.7.0"
+    releases:
+      "0.7.0":
+        release_date: "2026-12-27"
+        release_notes_url: "https://github.com/chicagobuss/zpq/releases/tag/v0.7.0"
+      "0.7.1":
+        release_date: "2026-12-29"
+        release_notes_url: "https://github.com/chicagobuss/zpq/releases/tag/v0.7.1"
