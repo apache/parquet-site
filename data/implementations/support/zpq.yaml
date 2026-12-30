@@ -16,7 +16,7 @@
 # under the License.
 
 engine_id: zpq
-last_updated: "2026-12-27"
+last_updated: "2026-12-30"
 support:
   physical-boolean:
     status: full
@@ -107,7 +107,8 @@ support:
   encoding-byte-stream-split:
     status: read
   encoding-alp:
-    status: none
+    status: read
+    since_version_read: "0.7.1"
   encoding-byte-stream-split-extended:
     status: read
   compression-uncompressed:
